@@ -1,0 +1,10 @@
+{
+  "name": "@etisa/brand",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Official design tokens, colors, and assets for ETISA",
+  "exports": {
+    "./tokens": "./tokens/tokens.css",
+    "./colors": "./tokens/colors.json"
+  }
+}
