@@ -9,21 +9,29 @@ Official brand repository for **ETISA**, containing visual identity guidelines, 
 - **Light Background:** `#F4F5F8`
 - **Primary Text / Dark Surface:** `#202332`
 
-## Repository Structure
+## Logo Variants
 
-```text
-brand/
-├── assets/
-│   └── logo/
-│       ├── logo-primary.png
-│       └── logo-symbol.png
-├── guidelines/
-│   └── brand-guidelines.md
-└── tokens/
-    ├── colors.json
-    └── tokens.css
+All official logo assets are located under `assets/logo/`:
+
+1. **`logo-symbol.png`** — Standalone geometric icon/symbol.
+2. **`logo-primary.png` / `logo-wordmark.png`** — Icon + ETISA name wordmark.
+3. **`logo-tagline.png`** — Icon + ETISA name + brief tagline/description.
+
+## Design Tokens
+
+- **`tokens/tokens.css`** — CSS Custom Properties (Variables) for themes, colors, and styling.
+- **`tokens/colors.json`** — Machine-readable color definitions.
+
+## Usage in Apps
+
+Install this repository directly as a dependency in your application (`dashboard`, `website`, `docs`):
+
+```bash
+npm install github:etisa-org/brand
 ```
 
-## Usage
+Import tokens in your global CSS:
 
-Consuming applications (Website, Documentation, Dashboard) import `tokens/tokens.css` to maintain visual consistency across Astro, SvelteKit, and other client interfaces.
+```css
+@import "@etisa/brand/tokens";
+```
