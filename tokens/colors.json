@@ -1,0 +1,40 @@
+{
+  "color": {
+    "brand": {
+      "indigo": {
+        "value": "#302D59",
+        "type": "color",
+        "description": "Primary ETISA brand Indigo"
+      },
+      "cyan": {
+        "value": "#35B9D5",
+        "type": "color",
+        "description": "Primary ETISA brand Cyan accent"
+      }
+    },
+    "light": {
+      "background": { "value": "#F4F5F8", "type": "color" },
+      "foreground": { "value": "#202332", "type": "color" },
+      "card": { "value": "#FFFFFF", "type": "color" },
+      "cardForeground": { "value": "#202332", "type": "color" },
+      "primary": { "value": "#302D59", "type": "color" },
+      "primaryForeground": { "value": "#FFFFFF", "type": "color" },
+      "muted": { "value": "#ECEEF4", "type": "color" },
+      "mutedForeground": { "value": "#64748B", "type": "color" },
+      "accent": { "value": "#DDF5FA", "type": "color" },
+      "border": { "value": "#E2E5EC", "type": "color" }
+    },
+    "dark": {
+      "background": { "value": "#17182B", "type": "color" },
+      "foreground": { "value": "#F4F5F8", "type": "color" },
+      "card": { "value": "#22243A", "type": "color" },
+      "cardForeground": { "value": "#F4F5F8", "type": "color" },
+      "primary": { "value": "#35B9D5", "type": "color" },
+      "primaryForeground": { "value": "#202332", "type": "color" },
+      "muted": { "value": "#292B42", "type": "color" },
+      "mutedForeground": { "value": "#B8BBC8", "type": "color" },
+      "accent": { "value": "#303D62", "type": "color" },
+      "border": { "value": "#36384F", "type": "color" }
+    }
+  }
+}

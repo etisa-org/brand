@@ -1,0 +1,42 @@
+:root {
+  /* ETISA Brand Colors */
+  --etisa-indigo: #302D59;
+  --etisa-cyan: #35B9D5;
+
+  /* Light Theme Default */
+  --background: #F4F5F8;
+  --foreground: #202332;
+  --card: #FFFFFF;
+  --card-foreground: #202332;
+  --primary: #302D59;
+  --primary-foreground: #FFFFFF;
+  --secondary: #ECEEF4;
+  --secondary-foreground: #202332;
+  --muted: #ECEEF4;
+  --muted-foreground: #64748B;
+  --accent: #DDF5FA;
+  --accent-foreground: #202332;
+  --border: #E2E5EC;
+  --input: #D8DCE6;
+  --ring: #302D59;
+  
+  --radius: 0.625rem;
+}
+
+.dark {
+  --background: #17182B;
+  --foreground: #F4F5F8;
+  --card: #22243A;
+  --card-foreground: #F4F5F8;
+  --primary: #35B9D5;
+  --primary-foreground: #202332;
+  --secondary: #292B42;
+  --secondary-foreground: #F4F5F8;
+  --muted: #292B42;
+  --muted-foreground: #B8BBC8;
+  --accent: #303D62;
+  --accent-foreground: #F4F5F8;
+  --border: #36384F;
+  --input: #41435A;
+  --ring: #35B9D5;
+}
