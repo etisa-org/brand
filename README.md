@@ -28,7 +28,7 @@ Single source of truth for **ETISA**'s visual identity, logo-derived design toke
 - **`assets/logo/`** — Approved transparent logo PNGs (`logo-primary.png`, `logo-tagline.png`, `logo-symbol.png`).
 - **`assets/backgrounds/`** — Official brand wave backdrops (`wave-hero.png`, `wave-education.png`). Raw uploads and archived reference board (`brand-app.png`) live in `assets/temp/`.
 - **`assets/icon/`** — Favicons, Apple touch icon, Android Chrome icons, and `site.webmanifest`.
-- **`guidelines/`** — [Brand Identity](guidelines/brand-identity.md), [Color System](guidelines/color-system.md), [Typography](guidelines/typography.md), [Responsive System](guidelines/responsive.md), and [Logo Usage](guidelines/logo-usage.md).
+- **`guidelines/`** — [Brand Identity](guidelines/brand-identity.md), [Color System](guidelines/color-system.md), [Typography](guidelines/typography.md), [Responsive System](guidelines/responsive.md), [UI Patterns & Overflow Safety](guidelines/ui-patterns.md), and [Logo Usage](guidelines/logo-usage.md).
 
 ## Install
 
