@@ -1,41 +1,72 @@
-/** 
- * ETISA Brand Tailwind v3 Theme Snippet for shadcn
- * Paste this inside `theme.extend` in your tailwind.config.js
+/**
+ * LEGACY — Tailwind CSS v3 Theme Snippet (reference only)
+ *
+ * ETISA v1.0.0 targets Tailwind v4 CSS-first configuration via:
+ *   @import "@etisa/brand/tailwind";
+ *
+ * Because `@etisa/brand/tokens` now stores complete color values (hex),
+ * Tailwind v3 consumers should reference `var(--...)` directly instead
+ * of wrapping variables in `hsl(...)`.
  */
 module.exports = {
+  fontFamily: {
+    sans: ["Inter", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
+    mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "monospace"],
+  },
   colors: {
-    border: "hsl(var(--border))",
-    input: "hsl(var(--input))",
-    ring: "hsl(var(--ring))",
-    background: "hsl(var(--background))",
-    foreground: "hsl(var(--foreground))",
+    border: "var(--border)",
+    input: "var(--input)",
+    ring: "var(--ring)",
+    background: "var(--background)",
+    foreground: "var(--foreground)",
+    link: "var(--link)",
     primary: {
-      DEFAULT: "hsl(var(--primary))",
-      foreground: "hsl(var(--primary-foreground))",
+      DEFAULT: "var(--primary)",
+      foreground: "var(--primary-foreground)",
     },
     secondary: {
-      DEFAULT: "hsl(var(--secondary))",
-      foreground: "hsl(var(--secondary-foreground))",
+      DEFAULT: "var(--secondary)",
+      foreground: "var(--secondary-foreground)",
     },
     destructive: {
-      DEFAULT: "hsl(var(--destructive))",
-      foreground: "hsl(var(--destructive-foreground))",
+      DEFAULT: "var(--destructive)",
+      foreground: "var(--destructive-foreground)",
+      subtle: "var(--destructive-subtle)",
+    },
+    success: {
+      DEFAULT: "var(--success)",
+      foreground: "var(--success-foreground)",
+      subtle: "var(--success-subtle)",
+    },
+    warning: {
+      DEFAULT: "var(--warning)",
+      foreground: "var(--warning-foreground)",
+      subtle: "var(--warning-subtle)",
+    },
+    info: {
+      DEFAULT: "var(--info)",
+      foreground: "var(--info-foreground)",
+      subtle: "var(--info-subtle)",
     },
     muted: {
-      DEFAULT: "hsl(var(--muted))",
-      foreground: "hsl(var(--muted-foreground))",
+      DEFAULT: "var(--muted)",
+      foreground: "var(--muted-foreground)",
     },
     accent: {
-      DEFAULT: "hsl(var(--accent))",
-      foreground: "hsl(var(--accent-foreground))",
+      DEFAULT: "var(--accent)",
+      foreground: "var(--accent-foreground)",
     },
     popover: {
-      DEFAULT: "hsl(var(--popover))",
-      foreground: "hsl(var(--popover-foreground))",
+      DEFAULT: "var(--popover)",
+      foreground: "var(--popover-foreground)",
     },
     card: {
-      DEFAULT: "hsl(var(--card))",
-      foreground: "hsl(var(--card-foreground))",
+      DEFAULT: "var(--card)",
+      foreground: "var(--card-foreground)",
+    },
+    etisa: {
+      indigo: "var(--etisa-indigo)",
+      cyan: "var(--etisa-cyan)",
     },
   },
   borderRadius: {

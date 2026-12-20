@@ -1,67 +1,244 @@
+/*
+ * ETISA Design Tokens — v1.0.0 (Frozen)
+ *
+ * Canonical source of truth derived directly from the official ETISA logo:
+ *   - Primary Indigo: #191E5B  (H=235° · S=58% · L=23%)
+ *   - Accent Cyan:    #18B3D2  (H=190° · S=79% · L=46%)
+ *
+ * Compatible with:
+ *   - Astro (etisa.org)
+ *   - Astro + Starlight (docs.etisa.org — uses [data-theme="dark"] / [data-theme="light"])
+ *   - SvelteKit + shadcn-svelte (app.etisa.org — uses .dark class via mode-watcher)
+ *
+ * Note: This file ships pure CSS custom properties (no Tailwind imports or resets),
+ * so it is safe to import in any framework or cascade-layer configuration.
+ */
+
 :root {
-  /* -- ETISA Brand Base Colors -- */
-  --etisa-indigo: #302D59;
-  --etisa-cyan: #35B9D5;
+  /* -------------------------------------------------------------------------
+   * Brand Primitives — Derived from logo-symbol.png / logo-primary.png
+   * ------------------------------------------------------------------------- */
+  --etisa-indigo: #191E5B;
+  --etisa-indigo-50:  #F3F4FC;
+  --etisa-indigo-100: #E7EAF9;
+  --etisa-indigo-200: #CFD4F2;
+  --etisa-indigo-300: #A7AFE6;
+  --etisa-indigo-400: #7782D4;
+  --etisa-indigo-500: #4B57BD;
+  --etisa-indigo-600: #3641A0;
+  --etisa-indigo-700: #252D78;
+  --etisa-indigo-800: #191E5B; /* Canonical logo indigo */
+  --etisa-indigo-900: #141842;
+  --etisa-indigo-950: #0D1029;
 
-  /* -- shadcn/ui Semantic Light Theme (HSL Channels) -- */
-  --background: 240 14% 96%;       /* #F4F5F8 */
-  --foreground: 228 22% 16%;       /* #202332 */
+  --etisa-cyan: #18B3D2;
+  --etisa-cyan-50:  #EFFBFD;
+  --etisa-cyan-100: #DCF5FA;
+  --etisa-cyan-200: #B2EAF5;
+  --etisa-cyan-300: #74D8EC;
+  --etisa-cyan-400: #3BC6E0;
+  --etisa-cyan-500: #18B3D2; /* Canonical logo cyan (non-text/dark-mode primary) */
+  --etisa-cyan-600: #0E92B2;
+  --etisa-cyan-700: #0E7490; /* WCAG AA cyan for links/text on light surfaces (5.36:1) */
+  --etisa-cyan-800: #0E586B;
+  --etisa-cyan-900: #0B3E4D;
+  --etisa-cyan-950: #062630;
 
-  --card: 0 0% 100%;               /* #FFFFFF */
-  --card-foreground: 228 22% 16%;
+  /* -------------------------------------------------------------------------
+   * Typography Primitives (Locked: Inter + JetBrains Mono)
+   * ------------------------------------------------------------------------- */
+  --etisa-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --etisa-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --popover: 0 0% 100%;
-  --popover-foreground: 228 22% 16%;
+  /* -------------------------------------------------------------------------
+   * Shape & Motion
+   * ------------------------------------------------------------------------- */
+  --radius: 0.625rem; /* 10px base radius */
 
-  --primary: 243 31% 27%;          /* #302D59 (Indigo) */
-  --primary-foreground: 0 0% 100%; /* #FFFFFF */
+  /* -------------------------------------------------------------------------
+   * Semantic Tokens — Light Theme (Default)
+   * Every foreground/background pair passes WCAG AA (4.5:1+ normal text).
+   * ------------------------------------------------------------------------- */
+  color-scheme: light;
 
-  --secondary: 228 20% 92%;        /* #ECEEF4 */
-  --secondary-foreground: 228 22% 16%;
+  --background: #F4F6FA;
+  --foreground: #14172B;
 
-  --muted: 228 20% 92%;
-  --muted-foreground: 215 16% 47%; /* #64748B */
+  --card: #FFFFFF;
+  --card-foreground: #14172B;
 
-  --accent: 188 65% 58%;           /* #35B9D5 (Cyan) */
-  --accent-foreground: 228 22% 16%;
+  --popover: #FFFFFF;
+  --popover-foreground: #14172B;
 
-  --destructive: 0 72% 42%;        /* #B91C1C */
-  --destructive-foreground: 0 0% 100%;
+  --primary: #191E5B;
+  --primary-foreground: #FFFFFF;
 
-  --border: 224 20% 90%;           /* #E2E5EC */
-  --input: 222 17% 88%;            /* #D8DCE6 */
-  --ring: 243 31% 27%;
+  --secondary: #EAEDF5;
+  --secondary-foreground: #14172B;
 
-  --radius: 0.625rem;
+  --muted: #EAEDF5;
+  --muted-foreground: #525C75;
+
+  /* Soft cyan tint for shadcn hover/selected states; use --etisa-cyan for vivid brand accents */
+  --accent: #DCF5FA;
+  --accent-foreground: #0B3E4D;
+
+  /* Accessible link/accent text token on light surfaces */
+  --link: #0E7490;
+
+  --destructive: #B91C1C;
+  --destructive-foreground: #FFFFFF;
+  --destructive-subtle: #FEE2E2;
+
+  --success: #15803D;
+  --success-foreground: #FFFFFF;
+  --success-subtle: #DCFCE7;
+
+  --warning: #B45309;
+  --warning-foreground: #FFFFFF;
+  --warning-subtle: #FEF3C7;
+
+  --info: #1D4ED8;
+  --info-foreground: #FFFFFF;
+  --info-subtle: #DBEAFE;
+
+  --border: #DCE1EC;
+  --input: #CDD4E3;
+  --ring: #191E5B;
+
+  /* Sidebar tokens (shadcn-svelte dashboard) */
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #14172B;
+  --sidebar-primary: #191E5B;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #DCF5FA;
+  --sidebar-accent-foreground: #0B3E4D;
+  --sidebar-border: #DCE1EC;
+  --sidebar-ring: #191E5B;
+
+  /* Chart tokens (harmonized with logo indigo + cyan) */
+  --chart-1: #191E5B;
+  --chart-2: #18B3D2;
+  --chart-3: #3641A0;
+  --chart-4: #0E7490;
+  --chart-5: #7782D4;
 }
 
-.dark {
-  /* -- shadcn/ui Semantic Dark Theme (HSL Channels) -- */
-  --background: 240 31% 13%;       /* #17182B */
-  --foreground: 240 14% 96%;       /* #F4F5F8 */
+/* Explicit light-mode override (e.g., Starlight [data-theme="light"] inside a dark wrapper) */
+[data-theme="light"] {
+  color-scheme: light;
 
-  --card: 236 25% 18%;             /* #22243A */
-  --card-foreground: 240 14% 96%;
+  --background: #F4F6FA;
+  --foreground: #14172B;
+  --card: #FFFFFF;
+  --card-foreground: #14172B;
+  --popover: #FFFFFF;
+  --popover-foreground: #14172B;
+  --primary: #191E5B;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EAEDF5;
+  --secondary-foreground: #14172B;
+  --muted: #EAEDF5;
+  --muted-foreground: #525C75;
+  --accent: #DCF5FA;
+  --accent-foreground: #0B3E4D;
+  --link: #0E7490;
+  --destructive: #B91C1C;
+  --destructive-foreground: #FFFFFF;
+  --destructive-subtle: #FEE2E2;
+  --success: #15803D;
+  --success-foreground: #FFFFFF;
+  --success-subtle: #DCFCE7;
+  --warning: #B45309;
+  --warning-foreground: #FFFFFF;
+  --warning-subtle: #FEF3C7;
+  --info: #1D4ED8;
+  --info-foreground: #FFFFFF;
+  --info-subtle: #DBEAFE;
+  --border: #DCE1EC;
+  --input: #CDD4E3;
+  --ring: #191E5B;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #14172B;
+  --sidebar-primary: #191E5B;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #DCF5FA;
+  --sidebar-accent-foreground: #0B3E4D;
+  --sidebar-border: #DCE1EC;
+  --sidebar-ring: #191E5B;
+  --chart-1: #191E5B;
+  --chart-2: #18B3D2;
+  --chart-3: #3641A0;
+  --chart-4: #0E7490;
+  --chart-5: #7782D4;
+}
 
-  --popover: 236 25% 18%;
-  --popover-foreground: 240 14% 96%;
+/* -------------------------------------------------------------------------
+ * Semantic Tokens — Dark Theme
+ * Supports both `.dark` (shadcn-svelte / Astro website) and `[data-theme="dark"]` (Starlight).
+ * Surfaces stay rooted in the logo's H=235° indigo hue; Cyan becomes primary action color.
+ * ------------------------------------------------------------------------- */
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
 
-  --primary: 188 65% 58%;          /* #35B9D5 (Cyan primary in dark mode for contrast) */
-  --primary-foreground: 228 22% 16%;/* #202332 */
+  --background: #0D1024;
+  --foreground: #F2F4F9;
 
-  --secondary: 235 23% 21%;        /* #292B42 */
-  --secondary-foreground: 240 14% 96%;
+  --card: #141833;
+  --card-foreground: #F2F4F9;
 
-  --muted: 235 23% 21%;
-  --muted-foreground: 220 11% 75%; /* #B8BBC8 */
+  --popover: #141833;
+  --popover-foreground: #F2F4F9;
 
-  --accent: 225 34% 28%;           /* #303D62 */
-  --accent-foreground: 240 14% 96%;
+  --primary: #18B3D2;
+  --primary-foreground: #0D1029;
 
-  --destructive: 0 72% 70%;
-  --destructive-foreground: 228 22% 16%;
+  --secondary: #1C2142;
+  --secondary-foreground: #F2F4F9;
 
-  --border: 237 18% 26%;           /* #36384F */
-  --input: 233 15% 30%;            /* #41435A */
-  --ring: 188 65% 58%;
+  --muted: #1C2142;
+  --muted-foreground: #A8B0C6;
+
+  --accent: #232A52;
+  --accent-foreground: #F2F4F9;
+
+  --link: #3BC6E0;
+
+  --destructive: #F87171;
+  --destructive-foreground: #14172B;
+  --destructive-subtle: #361419;
+
+  --success: #4ADE80;
+  --success-foreground: #0D1029;
+  --success-subtle: #0D2F1D;
+
+  --warning: #FBBF24;
+  --warning-foreground: #0D1029;
+  --warning-subtle: #33240C;
+
+  --info: #60A5FA;
+  --info-foreground: #0D1029;
+  --info-subtle: #12264A;
+
+  --border: #262C4F;
+  --input: #313966;
+  --ring: #18B3D2;
+
+  /* Sidebar tokens (slightly deeper than canvas for hierarchy) */
+  --sidebar: #0A0D1E;
+  --sidebar-foreground: #F2F4F9;
+  --sidebar-primary: #18B3D2;
+  --sidebar-primary-foreground: #0D1029;
+  --sidebar-accent: #232A52;
+  --sidebar-accent-foreground: #F2F4F9;
+  --sidebar-border: #262C4F;
+  --sidebar-ring: #18B3D2;
+
+  /* Chart tokens */
+  --chart-1: #18B3D2;
+  --chart-2: #7782D4;
+  --chart-3: #3BC6E0;
+  --chart-4: #4B57BD;
+  --chart-5: #A7AFE6;
 }

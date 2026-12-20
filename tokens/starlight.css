@@ -1,0 +1,68 @@
+/*
+ * ETISA Astro Starlight Theme Bridge — v1.0.0 (Frozen)
+ *
+ * Maps `@etisa/brand/tokens` onto Starlight's native `--sl-*` custom properties.
+ *
+ * Starlight defaults to dark mode on `:root` and switches to light mode via
+ * `:root[data-theme="light"]`, so both blocks are mapped explicitly to prevent
+ * theme flicker and keep docs.etisa.org aligned with etisa.org and app.etisa.org.
+ */
+
+:root,
+:root[data-theme="dark"] {
+  --sl-font: var(--etisa-font-sans);
+  --sl-font-mono: var(--etisa-font-mono);
+
+  /* Accent scale (dark mode: Cyan #18B3D2 drives interactive accents) */
+  --sl-color-accent-low: var(--etisa-cyan-950);
+  --sl-color-accent: var(--etisa-cyan-500);
+  --sl-color-accent-high: var(--etisa-cyan-200);
+
+  /* Indigo-tinted dark gray ramp (lightest text -> deepest surface) */
+  --sl-color-white: #F2F4F9;
+  --sl-color-gray-1: #D8DCE8;
+  --sl-color-gray-2: #A8B0C6;
+  --sl-color-gray-3: #6C7696;
+  --sl-color-gray-4: #313966;
+  --sl-color-gray-5: #1C2142;
+  --sl-color-gray-6: #141833;
+  --sl-color-black: #0D1024;
+
+  /* Surface mappings */
+  --sl-color-bg: #0D1024;
+  --sl-color-bg-nav: #0A0D1E;
+  --sl-color-bg-sidebar: #0A0D1E;
+  --sl-color-bg-inline-code: #1C2142;
+  --sl-color-hairline: #262C4F;
+  --sl-color-hairline-light: #1C2142;
+  --sl-color-hairline-shade: #0A0D1E;
+  --sl-color-text-accent: #3BC6E0;
+}
+
+:root[data-theme="light"] {
+  /* Accent scale (light mode: Indigo #191E5B drives primary links/accents) */
+  --sl-color-accent-low: var(--etisa-indigo-100);
+  --sl-color-accent: var(--etisa-indigo-800);
+  --sl-color-accent-high: var(--etisa-indigo-950);
+
+  /* Cool indigo-slate light gray ramp (darkest text -> white surface) */
+  --sl-color-white: #14172B;
+  --sl-color-gray-1: #242942;
+  --sl-color-gray-2: #525C75;
+  --sl-color-gray-3: #7A849D;
+  --sl-color-gray-4: #CDD4E3;
+  --sl-color-gray-5: #EAEDF5;
+  --sl-color-gray-6: #F4F6FA;
+  --sl-color-gray-7: #FFFFFF;
+  --sl-color-black: #FFFFFF;
+
+  /* Surface mappings */
+  --sl-color-bg: #FFFFFF;
+  --sl-color-bg-nav: #FFFFFF;
+  --sl-color-bg-sidebar: #F4F6FA;
+  --sl-color-bg-inline-code: #EAEDF5;
+  --sl-color-hairline: #DCE1EC;
+  --sl-color-hairline-light: #EAEDF5;
+  --sl-color-hairline-shade: #DCE1EC;
+  --sl-color-text-accent: #0E7490;
+}

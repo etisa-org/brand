@@ -1,39 +1,83 @@
-# ETISA Brand & Design System
+# ETISA Brand & Design System — v1.0.0 (Frozen)
 
-Official brand repository for **ETISA**, containing visual identity guidelines, approved logos, icons, design tokens, and color specifications.
+Single source of truth for **ETISA**'s visual identity, logo-derived design tokens, assets, and guidelines across:
 
-## Brand Colors
+- **`website`** (`etisa.org`) — Astro + Tailwind v4
+- **`docs`** (`docs.etisa.org`) — Astro + Starlight + Tailwind v4
+- **`dashboard`** (`app.etisa.org`) — SvelteKit + Tailwind v4 + shadcn-svelte
 
-- **Primary Indigo:** `#302D59`
-- **Accent Cyan:** `#35B9D5`
-- **Light Background:** `#F4F5F8`
-- **Primary Text / Dark Surface:** `#202332`
+## Brand Foundation
 
-## Logo & Asset Variants
+- **Canonical Indigo:** `#191E5B` *(derived from official logo PNGs)*
+- **Canonical Cyan:** `#18B3D2` *(derived from official logo PNGs; primary action color in dark mode)*
+- **Light Surface / Text:** `#F4F6FA` background · `#FFFFFF` cards · `#14172B` ink · `#525C75` muted
+- **Dark Surface / Text:** `#0D1024` background · `#141833` cards · `#F2F4F9` ink · `#A8B0C6` muted
+- **Typography:** `Inter` (sans) + `JetBrains Mono` (mono)
+- **Base Radius:** `0.625rem` (`10px`)
 
-All official logo and icon assets are located under `assets/`:
+## Package Contents
 
-- **`assets/logo/logo-symbol.png`** — Standalone geometric icon/symbol.
-- **`assets/logo/logo-primary.png`** — Primary logo variant.
-- **`assets/logo/logo-tagline.png`** — Logo variant with tagline/description.
-- **`assets/logo/brand-app.png`** — Application branding asset.
-- **`assets/icon/`** — Complete web/mobile icon set (favicons, apple-touch-icon, android-chrome icons, webmanifest).
+- **`tokens/tokens.css`** — Pure CSS custom properties (brand scales, light/dark semantic tokens, sidebar, charts, status, typography, radius). Works in `.dark` and Starlight `[data-theme="dark"]` / `[data-theme="light"]`.
+- **`tokens/tailwind.css`** — Tailwind CSS v4 `@theme inline` bridge (imports `tokens.css`).
+- **`tokens/starlight.css`** — Astro Starlight `--sl-*` variable bridge (handles Starlight's dark-first default + light mode toggle).
+- **`tokens/colors.json`** — Machine-readable color & radius tokens (hex + OKLCH).
+- **`tokens/typography.json`** — Machine-readable Inter + JetBrains Mono type scale.
+- **`tokens/tailwind-snippet.js`** — Legacy Tailwind v3 reference only.
+- **`assets/logo/`** — Approved transparent logo PNGs (`logo-primary.png`, `logo-tagline.png`, `logo-symbol.png`).
+- **`assets/backgrounds/`** — Official brand wave backdrops (`wave-hero.png`, `wave-education.png`). Raw uploads and archived reference board (`brand-app.png`) live in `assets/temp/`.
+- **`assets/icon/`** — Favicons, Apple touch icon, Android Chrome icons, and `site.webmanifest`.
+- **`guidelines/`** — [Brand Identity](guidelines/brand-identity.md), [Color System](guidelines/color-system.md), [Typography](guidelines/typography.md), and [Logo Usage](guidelines/logo-usage.md).
 
-## Design Tokens & Theme
-
-- **`tokens/tokens.css`** — CSS Custom Properties (Variables) structured with shadcn/ui compatible HSL channel format.
-- **`tokens/colors.json`** — Machine-readable color definitions.
-- **`tokens/tailwind-snippet.js`** — Tailwind CSS config snippet for shadcn integration.
-
-## Usage in Apps
-
-Install this repository directly as a dependency in your application (`dashboard`, `website`, `docs`):
+## Install
 
 ```bash
-npm install github:etisa-org/brand
+bun add github:etisa-org/brand#v1.0.0
+# or
+npm install github:etisa-org/brand#v1.0.0
 ```
 
-Import tokens in your global CSS:
+## Usage Across All Three Apps
+
+### 1. Astro Website (`etisa.org`) — Tailwind v4
+
+```css
+/* src/styles/global.css */
+@import "tailwindcss";
+@import "@etisa/brand/tailwind";
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+```
+
+### 2. SvelteKit Dashboard (`app.etisa.org`) — Tailwind v4 + shadcn-svelte
+
+```css
+/* src/app.css */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@etisa/brand/tailwind";
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+```
+
+Pair with `<ModeWatcher />` from `mode-watcher` in `src/routes/+layout.svelte`. All shadcn-svelte semantic variables (`--background`, `--foreground`, `--primary`, `--accent`, `--sidebar-*`, `--chart-*`, `--destructive`, etc.) are wired out of the box.
+
+### 3. Astro Starlight Docs (`docs.etisa.org`) — Tailwind v4
+
+```css
+/* src/styles/global.css */
+@layer base, starlight, theme, components, utilities;
+@import "@astrojs/starlight-tailwind";
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "@etisa/brand/tailwind";
+@import "@etisa/brand/starlight";
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+```
+
+Register `./src/styles/global.css` first in Starlight's `customCss` array in `astro.config.mjs`.
+
+### 4. Plain CSS (No Tailwind)
 
 ```css
 @import "@etisa/brand/tokens";

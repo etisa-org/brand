@@ -1,0 +1,108 @@
+/*
+ * ETISA Tailwind v4 Theme Bridge — v1.0.0 (Frozen)
+ *
+ * Maps `@etisa/brand/tokens` CSS custom properties into Tailwind v4 utilities
+ * (`bg-primary`, `text-muted-foreground`, `bg-etisa-indigo`, `font-sans`, etc.).
+ * Works with:
+ *   - Astro 5+ / 7+ with `@tailwindcss/vite`
+ *   - Astro Starlight with `@astrojs/starlight-tailwind`
+ *   - SvelteKit + shadcn-svelte (Tailwind v4)
+ *
+ * NOTE: Declare `@custom-variant dark` in the consuming app's global CSS:
+ *   @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+ */
+
+@import "./tokens.css";
+
+@theme inline {
+  /* Fonts */
+  --font-sans: var(--etisa-font-sans);
+  --font-mono: var(--etisa-font-mono);
+
+  /* Radii (matches shadcn-svelte v4 convention) */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  /* Semantic UI colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-link: var(--link);
+
+  /* Status colors */
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-subtle: var(--destructive-subtle);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-subtle: var(--success-subtle);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-subtle: var(--info-subtle);
+
+  /* Controls & structure */
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Sidebar */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Charts */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Direct ETISA brand scales */
+  --color-etisa-indigo: var(--etisa-indigo);
+  --color-etisa-indigo-50: var(--etisa-indigo-50);
+  --color-etisa-indigo-100: var(--etisa-indigo-100);
+  --color-etisa-indigo-200: var(--etisa-indigo-200);
+  --color-etisa-indigo-300: var(--etisa-indigo-300);
+  --color-etisa-indigo-400: var(--etisa-indigo-400);
+  --color-etisa-indigo-500: var(--etisa-indigo-500);
+  --color-etisa-indigo-600: var(--etisa-indigo-600);
+  --color-etisa-indigo-700: var(--etisa-indigo-700);
+  --color-etisa-indigo-800: var(--etisa-indigo-800);
+  --color-etisa-indigo-900: var(--etisa-indigo-900);
+  --color-etisa-indigo-950: var(--etisa-indigo-950);
+
+  --color-etisa-cyan: var(--etisa-cyan);
+  --color-etisa-cyan-50: var(--etisa-cyan-50);
+  --color-etisa-cyan-100: var(--etisa-cyan-100);
+  --color-etisa-cyan-200: var(--etisa-cyan-200);
+  --color-etisa-cyan-300: var(--etisa-cyan-300);
+  --color-etisa-cyan-400: var(--etisa-cyan-400);
+  --color-etisa-cyan-500: var(--etisa-cyan-500);
+  --color-etisa-cyan-600: var(--etisa-cyan-600);
+  --color-etisa-cyan-700: var(--etisa-cyan-700);
+  --color-etisa-cyan-800: var(--etisa-cyan-800);
+  --color-etisa-cyan-900: var(--etisa-cyan-900);
+  --color-etisa-cyan-950: var(--etisa-cyan-950);
+}
