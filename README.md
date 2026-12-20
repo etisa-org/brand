@@ -1,4 +1,4 @@
-# ETISA Brand & Design System — v1.0.0 (Frozen)
+# ETISA Brand & Design System — v1.1.0 (Frozen)
 
 Single source of truth for **ETISA**'s visual identity, logo-derived design tokens, assets, and guidelines across:
 
@@ -14,26 +14,28 @@ Single source of truth for **ETISA**'s visual identity, logo-derived design toke
 - **Dark Surface / Text:** `#0D1024` background · `#141833` cards · `#F2F4F9` ink · `#A8B0C6` muted
 - **Typography:** `Inter` (sans) + `JetBrains Mono` (mono)
 - **Base Radius:** `0.625rem` (`10px`)
+- **Responsive Tiers:** **Mobile** `< 768px` (4 col, `16px` gutter) · **Tablet** `768–1023px` (8 col, `24px` gutter) · **Desktop** `>= 1024px` (12 col, `32px` gutter)
 
 ## Package Contents
 
-- **`tokens/tokens.css`** — Pure CSS custom properties (brand scales, light/dark semantic tokens, sidebar, charts, status, typography, radius). Works in `.dark` and Starlight `[data-theme="dark"]` / `[data-theme="light"]`.
+- **`tokens/tokens.css`** — Pure CSS custom properties (brand scales, light/dark semantic tokens, sidebar, charts, status, typography, layout/responsive metrics, radius). Works in `.dark` and Starlight `[data-theme="dark"]` / `[data-theme="light"]`.
 - **`tokens/tailwind.css`** — Tailwind CSS v4 `@theme inline` bridge (imports `tokens.css`).
 - **`tokens/starlight.css`** — Astro Starlight `--sl-*` variable bridge (handles Starlight's dark-first default + light mode toggle).
 - **`tokens/colors.json`** — Machine-readable color & radius tokens (hex + OKLCH).
 - **`tokens/typography.json`** — Machine-readable Inter + JetBrains Mono type scale.
+- **`tokens/breakpoints.json`** — Machine-readable Mobile / Tablet / Desktop tier tokens, containers, gutters, and touch targets.
 - **`tokens/tailwind-snippet.js`** — Legacy Tailwind v3 reference only.
 - **`assets/logo/`** — Approved transparent logo PNGs (`logo-primary.png`, `logo-tagline.png`, `logo-symbol.png`).
 - **`assets/backgrounds/`** — Official brand wave backdrops (`wave-hero.png`, `wave-education.png`). Raw uploads and archived reference board (`brand-app.png`) live in `assets/temp/`.
 - **`assets/icon/`** — Favicons, Apple touch icon, Android Chrome icons, and `site.webmanifest`.
-- **`guidelines/`** — [Brand Identity](guidelines/brand-identity.md), [Color System](guidelines/color-system.md), [Typography](guidelines/typography.md), and [Logo Usage](guidelines/logo-usage.md).
+- **`guidelines/`** — [Brand Identity](guidelines/brand-identity.md), [Color System](guidelines/color-system.md), [Typography](guidelines/typography.md), [Responsive System](guidelines/responsive.md), and [Logo Usage](guidelines/logo-usage.md).
 
 ## Install
 
 ```bash
-bun add github:etisa-org/brand#v1.0.0
+bun add github:etisa-org/brand#v1.1.0
 # or
-npm install github:etisa-org/brand#v1.0.0
+npm install github:etisa-org/brand#v1.1.0
 ```
 
 ## Usage Across All Three Apps

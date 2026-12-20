@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "brand": "ETISA",
+    "version": "1.1.0",
+    "status": "frozen",
+    "note": "Aligned with Tailwind CSS v4 default breakpoints so Astro, Starlight, and SvelteKit share identical viewport tiers."
+  },
+  "tiers": {
+    "mobile": {
+      "range": "0px - 767px",
+      "maxWidth": "767px",
+      "mediaQuery": "(max-width: 767px)",
+      "gutter": "1rem",
+      "columns": 4,
+      "headerHeight": "4rem",
+      "navigation": "Full-page navigation sheet with accordion groups and pinned action footer."
+    },
+    "tablet": {
+      "range": "768px - 1023px",
+      "minWidth": "768px",
+      "maxWidth": "1023px",
+      "mediaQuery": "(min-width: 768px) and (max-width: 1023px)",
+      "tailwindPrefix": "md:",
+      "gutter": "1.5rem",
+      "columns": 8,
+      "headerHeight": "4rem",
+      "navigation": "Slide-over navigation sheet (max-width 24rem) with accordion groups and pinned action footer."
+    },
+    "desktop": {
+      "range": "1024px+",
+      "minWidth": "1024px",
+      "mediaQuery": "(min-width: 1024px)",
+      "tailwindPrefix": "lg:",
+      "gutter": "2rem",
+      "columns": 12,
+      "headerHeight": "4rem",
+      "sidebarWidth": "16rem",
+      "navigation": "Inline horizontal navigation bar with mega-dropdown menus (website) or persistent sidebar (docs, dashboard)."
+    }
+  },
+  "breakpoints": {
+    "sm": "640px",
+    "md": "768px",
+    "lg": "1024px",
+    "xl": "1280px",
+    "2xl": "1536px"
+  },
+  "container": {
+    "maxWidth": "80rem",
+    "readingMaxWidth": "45rem",
+    "padding": {
+      "mobile": "1rem",
+      "tablet": "1.5rem",
+      "desktop": "2rem"
+    }
+  },
+  "touchTarget": {
+    "minimum": "2.75rem",
+    "comfortable": "3rem"
+  }
+}

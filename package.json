@@ -1,14 +1,15 @@
 {
   "name": "@etisa/brand",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": false,
-  "description": "Official frozen v1.0 brand identity, logo-derived design tokens, assets, and guidelines for ETISA (Astro, Starlight, SvelteKit + shadcn).",
+  "description": "Official frozen v1.1 brand identity, logo-derived design tokens, responsive system, assets, and guidelines for ETISA (Astro, Starlight, SvelteKit + shadcn).",
   "exports": {
     "./tokens": "./tokens/tokens.css",
     "./tailwind": "./tokens/tailwind.css",
     "./starlight": "./tokens/starlight.css",
     "./colors": "./tokens/colors.json",
     "./typography": "./tokens/typography.json",
+    "./breakpoints": "./tokens/breakpoints.json",
     "./assets/*": "./assets/*"
   },
   "files": [
